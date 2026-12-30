@@ -15,7 +15,6 @@
  */
 #include "someipTools/SomeipGenerator.h"
 #include "FDParser/FDParser.h"
-#include "asf-tools/GeneralServiceGeneratorExtensions.h"
 #include "capicxx-core-tools/FrancaGeneratorExtensions.h"
 #include "parser/FidlParser.h"
 #include "someipTools/FInterfaceSomeIPDeploymentGenerator.h"
@@ -134,11 +133,6 @@ bool SomeipGenerator::generate()
     std::cout << "Done!" << std::endl;
     // generate code.
     std::cout << "Start code generation" << std::endl;
-    const auto server_Infs =
-        BstASF::GeneralServiceGeneratorExtensions::getInstance().getServerTypeInterfacesIncludingBase();
-    const auto client_Infs =
-        BstASF::GeneralServiceGeneratorExtensions::getInstance().getClientTypeInterfacesIncludingBase();
-    const bool isEmptyServer = BstASF::GeneralServiceGeneratorExtensions::getInstance().isEmptyServer();
     for (const auto &fmodel : fmodels.getModelList())
     {
         auto it = std::find_if(deployedImports.cbegin(), deployedImports.cend(), [fmodel](std::string item) {
@@ -164,35 +158,16 @@ bool SomeipGenerator::generate()
             FInterfaceSomeIPDeploymentGenerator::getInstance().setLicense(getLicense());
             FInterfaceSomeIPDeploymentGenerator::getInstance().generateDeployment(interface, accessor, true, m_destDir);
             std::cout << "Done!" << std::endl;
-            // client or server?
-            if (isEmptyServer)
-            {
-                std::cout << "Generate proxy code for " << interface->getName() << "...";
-                FInterfaceSomeIPProxyGenerator::getInstance().setLicense(getLicense());
-                FInterfaceSomeIPProxyGenerator::getInstance().generateProxy(interface, accessor, deployedProviders,
-                                                                            true, true, m_destDir);
-                std::cout << "Done!" << std::endl;
-                std::cout << "Generate stub code for " << interface->getName() << "...";
-                FInterfaceSomeIPStubAdapterGenerator::getInstance().setLicense(getLicense());
-                FInterfaceSomeIPStubAdapterGenerator::getInstance().generateStubAdapter(
-                    interface, accessor, deployedProviders, m_generateStub, m_destDir);
-                std::cout << "Done!" << std::endl;
-            }
-            else
-            {
-                bool genStub = contains(server_Infs, interface);
-                bool genProxy = contains(client_Infs, interface);
-                std::cout << "Generate proxy code for " << interface->getName() << "...";
-                FInterfaceSomeIPProxyGenerator::getInstance().setLicense(getLicense());
-                FInterfaceSomeIPProxyGenerator::getInstance().generateProxy(interface, accessor, deployedProviders,
-                                                                            genProxy, true, m_destDir);
-                std::cout << "Done!" << std::endl;
-                std::cout << "Generate stub code for " << interface->getName() << "...";
-                FInterfaceSomeIPStubAdapterGenerator::getInstance().setLicense(getLicense());
-                FInterfaceSomeIPStubAdapterGenerator::getInstance().generateStubAdapter(
-                    interface, accessor, deployedProviders, genStub, m_destDir);
-                std::cout << "Done!" << std::endl;
-            }
+            std::cout << "Generate proxy code for " << interface->getName() << "...";
+            FInterfaceSomeIPProxyGenerator::getInstance().setLicense(getLicense());
+            FInterfaceSomeIPProxyGenerator::getInstance().generateProxy(interface, accessor, deployedProviders,
+                                                                        true, true, m_destDir);
+            std::cout << "Done!" << std::endl;
+            std::cout << "Generate stub code for " << interface->getName() << "...";
+            FInterfaceSomeIPStubAdapterGenerator::getInstance().setLicense(getLicense());
+            FInterfaceSomeIPStubAdapterGenerator::getInstance().generateStubAdapter(
+                interface, accessor, deployedProviders, m_generateStub, m_destDir);
+            std::cout << "Done!" << std::endl;
         }
     }
 

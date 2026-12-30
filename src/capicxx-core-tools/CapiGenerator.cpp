@@ -16,7 +16,6 @@
 #include "capicxx-core-tools/CapiGenerator.h"
 #include "FDModel/FDExtensionRoot.h"
 #include "FDParser/FDParser.h"
-#include "asf-tools/GeneralServiceGeneratorExtensions.h"
 #include "capicxx-core-tools/FInterfaceGenerator.h"
 #include "capicxx-core-tools/FInterfaceProxyGenerator.h"
 #include "capicxx-core-tools/FInterfaceStubGenerator.h"
@@ -115,11 +114,6 @@ bool CommonapiGenerator::generate()
     std::cout << "Done!" << std::endl;
     // generate code.
     std::cout << "Start code generation" << std::endl;
-    const auto server_Infs =
-        BstASF::GeneralServiceGeneratorExtensions::getInstance().getServerTypeInterfacesIncludingBase();
-    const auto client_Infs =
-        BstASF::GeneralServiceGeneratorExtensions::getInstance().getClientTypeInterfacesIncludingBase();
-    const bool isEmptyASFServer = BstASF::GeneralServiceGeneratorExtensions::getInstance().isEmptyServer();
     for (const auto &fmodel : fmodels.getModelList())
     {
         auto it = std::find_if(deployedImports.cbegin(), deployedImports.cend(), [fmodel](std::string item) {
@@ -144,32 +138,15 @@ bool CommonapiGenerator::generate()
             FInterfaceGenerator::getInstance().setLicense(getLicense());
             FInterfaceGenerator::getInstance().generateInterface(interface, accessor, true, m_destDir);
             std::cout << "Done!" << std::endl;
-            // client or server
-            if (isEmptyASFServer)
-            {
-                std::cout << "Generate proxy code for " << interface->getName() << "...";
-                FInterfaceProxyGenerator::getInstance().setLicense(getLicense());
-                FInterfaceProxyGenerator::getInstance().generateProxy(interface, accessor, true, true, m_destDir);
-                std::cout << "Done!" << std::endl;
-                std::cout << "Generate stub code for " << interface->getName() << "...";
-                FInterfaceStubGenerator::getInstance().setLicense(getLicense());
-                FInterfaceStubGenerator::getInstance().generateStub(interface, accessor, m_generateStub, true,
-                                                                    m_destDir);
-                std::cout << "Done!" << std::endl;
-            }
-            else
-            {
-                bool genStub = contains(server_Infs, interface);
-                bool genProxy = contains(client_Infs, interface);
-                std::cout << "Generate proxy code for " << interface->getName() << "...";
-                FInterfaceProxyGenerator::getInstance().setLicense(getLicense());
-                FInterfaceProxyGenerator::getInstance().generateProxy(interface, accessor, genProxy, true, m_destDir);
-                std::cout << "Done!" << std::endl;
-                std::cout << "Generate stub code for " << interface->getName() << "...";
-                FInterfaceStubGenerator::getInstance().setLicense(getLicense());
-                FInterfaceStubGenerator::getInstance().generateStub(interface, accessor, genStub, true, m_destDir);
-                std::cout << "Done!" << std::endl;
-            }
+            std::cout << "Generate proxy code for " << interface->getName() << "...";
+            FInterfaceProxyGenerator::getInstance().setLicense(getLicense());
+            FInterfaceProxyGenerator::getInstance().generateProxy(interface, accessor, true, true, m_destDir);
+            std::cout << "Done!" << std::endl;
+            std::cout << "Generate stub code for " << interface->getName() << "...";
+            FInterfaceStubGenerator::getInstance().setLicense(getLicense());
+            FInterfaceStubGenerator::getInstance().generateStub(interface, accessor, m_generateStub, true,
+                                                                m_destDir);
+            std::cout << "Done!" << std::endl;
         }
     }
 

@@ -13,12 +13,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-PROJECT(CapiGenerator LANGUAGES CXX)
+project(CapiGenerator LANGUAGES CXX)
 
 find_package(Threads REQUIRED)
 
 file(GLOB SRCS "*.cpp")
 list(SORT SRCS)
-# add_executable(${PROJECT_NAME} ${SRCS})
-# target_link_libraries(${PROJECT_NAME} PRIVATE Threads::Threads FDIDLParser IDLParser FValidator FModel FDModel FGenerator fmt stdc++fs)
 add_library(${PROJECT_NAME} ${SRCS})
+target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/include)
+target_link_libraries(${PROJECT_NAME} PUBLIC libfrancaidl::libfrancaidl Threads::Threads)

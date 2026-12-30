@@ -13,26 +13,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-CMAKE_MINIMUM_REQUIRED(VERSION 3.1)
+project(francaidl-generator LANGUAGES CXX)
 
-PROJECT(bst_idl_code_gen LANGUAGES CXX)
+add_executable(${PROJECT_NAME} main.cpp)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    CapiGenerator SomeipGenerator FGenerator libfrancaidl::libfrancaidl)
 
-file(GLOB DOC_SRCS "*.cpp")
-list(SORT DOC_SRCS)
-
-add_executable(${PROJECT_NAME} ${DOC_SRCS})
-add_test(${PROJECT_NAME} COMMAND ${PROJECT_NAME})
-
-if ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-set(LINKED_LIBS msgbox_gen GeneralServiceGenerator IPCGenerator FLibGenerator SomeipGenerator CapiGenerator FGenerator FDIDLParser IDLParser FValidator FDModel FModel fmt)
-else()
-set(LINKED_LIBS msgbox_gen GeneralServiceGenerator IPCGenerator FLibGenerator SomeipGenerator CapiGenerator FGenerator FDIDLParser IDLParser FValidator FDModel FModel fmt stdc++fs)
-endif()
-target_link_libraries(${PROJECT_NAME}  ${LINKED_LIBS})
 install(TARGETS ${PROJECT_NAME}
-	RUNTIME DESTINATION bin/idl-tools/bin
-	LIBRARY DESTINATION lib
-	ARCHIVE DESTINATION lib
-)
-install(FILES ../../README.md DESTINATION bin/idl-tools/bin
+    RUNTIME DESTINATION bin/idl-tools/bin
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )

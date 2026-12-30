@@ -13,8 +13,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-PROJECT(SomeipGenerator LANGUAGES CXX)
+project(SomeipGenerator LANGUAGES CXX)
 
 file(GLOB SRCS "*.cpp")
 list(SORT SRCS)
 add_library(${PROJECT_NAME} ${SRCS})
+target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/include)
+target_link_libraries(${PROJECT_NAME} PUBLIC libfrancaidl::libfrancaidl)

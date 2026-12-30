@@ -1,0 +1,40 @@
+francaidl-generator
+===================
+
+This software is a derivative work of FrancaIDL-generator-cpp
+(https://github.com/d-wang03/FrancaIDL-generator-cpp), which was forked from
+hanhai-modules/fidl-generator (Gitee, Black Sesame Technologies) and is
+licensed under the Apache License, Version 2.0.
+
+Copyright (c) 2024 Black Sesame Technologies.
+
+All original copyright, patent, trademark and attribution notices contained in
+the copied source files are retained verbatim.
+
+Modifications (Apache License, Version 2.0, Section 4(b)):
+  * Split the original repository into a standalone command-line code
+    generator depending on libfrancaidl; removed all generators except the
+    document (HTML), CommonAPI Core and SOME/IP generators, along with their
+    plugin specifications, tests and examples.
+  * Decoupled CommonAPI and SOME/IP generators from the removed ASF extension,
+    removed unused options, renamed the executable to francaidl-generator,
+    changed the default license header emitted into generated files, and
+    updated documentation and CI configuration.
+
+Mozilla Public License, Version 2.0 components:
+  The following unmodified files are Copyright (C) 2015 / 2019 Bayerische
+  Motoren Werke AG (BMW) and are governed by the Mozilla Public License,
+  v. 2.0 (see LICENSE-MPL-2.0):
+    plugin/org.genivi.commonapi.core/deployment/CommonAPI_deployment_spec.fdepl
+    plugin/org.genivi.commonapi.core/deployment/CommonAPI-4_deployment_spec.fdepl
+    plugin/org.genivi.commonapi.someip/deployment/CommonAPI-SOMEIP_deployment_spec.fdepl
+    plugin/org.genivi.commonapi.someip/deployment/CommonAPI-4-SOMEIP_deployment_spec.fdepl
+
+Third-party components:
+  * libfrancaidl (Apache License, Version 2.0) and its bundled fmt 8.1.1
+    (MIT License) are linked from the libfrancaidl CMake package.
+  * Google Test (used for unit tests only) -- BSD 3-Clause License.
+
+Build tools:
+  * GNU Bison (>= 3.7) and Flex are used by libfrancaidl to generate parser
+    and scanner sources; their generated-code exceptions apply.

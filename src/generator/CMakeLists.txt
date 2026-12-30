@@ -13,6 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-file(GLOB_RECURSE SRCS "*.cpp")
-list(SORT SRCS)
-add_library(FGenerator ${SRCS})
+add_library(FGenerator AbstractGenerator.cpp HTMLGenerator.cpp)
+target_include_directories(FGenerator PUBLIC ${CMAKE_SOURCE_DIR}/include)
+target_link_libraries(FGenerator PUBLIC libfrancaidl::libfrancaidl)
