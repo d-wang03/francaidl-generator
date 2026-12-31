@@ -1,12 +1,16 @@
 # francaidl-generator
 
-Command-line code generator for Franca IDL (`.fidl`) andFranca deployment (`.fdepl`) files. It depends on the `libfrancaidl` library (model, parser and reference resolution) and supports exactly three generators:
+Command-line code generator for Franca IDL (`.fidl`) and Franca deployment (`.fdepl`) files. It depends on the `libfrancaidl` library (model, parser and reference resolution) and supports exactly three generators:
 
 - `doc` — HTML API documentation
 - `capi` — CommonAPI Core C++ code
 - `someip` — CommonAPI SOME/IP C++ code
 
-This repository was split from `FrancaIDL-generator-cpp`; the companion library repository is `libfrancaidl`.
+## Origin
+
+`francaidl-generator` is derived from the command-line FIDL generator of [hanhai-modules/fidl-generator](https://gitee.com/hanhai-modules/fidl-generator) on Gitee, the Franca IDL (FIDL) generator published by Black Sesame Technologies (黑芝麻智能科技, `bstai` / Hanhai) under the Apache License, Version 2.0 (`Copyright (c) 2024 Black Sesame Technologies`).
+
+It has been trimmed to the HTML documentation, CommonAPI Core and SOME/IP generators; the model/parser library lives in the companion repository `libfrancaidl`. All original copyright and attribution notices from the upstream source files are retained verbatim.
 
 ## Usage
 
